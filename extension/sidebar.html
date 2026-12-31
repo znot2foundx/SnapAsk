@@ -1,0 +1,58 @@
+<aside aria-label="SnapAsk 截图问答">
+  <div id="resize" role="separator" aria-label="调整侧栏宽度" tabindex="0" aria-orientation="vertical"></div>
+  <header>
+    <div id="handle"><span class="mark"></span>SnapAsk</div>
+    <button id="history">历史</button>
+    <button id="options" title="连接设置" aria-label="连接设置"><svg viewBox="0 0 24 24"><path d="M3 7h7m6 0h5M3 17h3m6 0h9"/><circle cx="13" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></button>
+    <button id="dock" title="切换为浮窗" aria-label="切换为浮窗"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
+    <button id="minimize" title="收起并保留草稿" aria-label="收起"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="close" title="关闭对话" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </header>
+  <div class="panel">
+    <section id="scroll">
+      <div id="intro">
+        <span class="mark"></span>
+        <h2>想聊点什么？</h2>
+        <p>直接输入问题，或连续框选多张截图一起提问。</p>
+        <button id="startShot" class="primary">框选截图　<kbd>Alt + 4</kbd></button>
+        <div class="row">
+          <button data-prompt="请用中文概括截图中的主要内容，列出关键点。">概括要点</button>
+          <button data-prompt="请准确提取截图中的文字，保留原文的段落和顺序。">提取文字</button>
+          <button data-prompt="请将截图中的文字翻译成简体中文。">翻译成中文</button>
+        </div>
+      </div>
+      <div id="messages" role="log"></div>
+    </section>
+    <div id="attachments"></div>
+    <section id="library" hidden>
+      <div class="row"><button id="back">‹ 返回</button><strong>历史对话</strong><button id="eraseAll">清空全部</button></div>
+      <input id="search" type="search" placeholder="搜索问题、回答或模型" aria-label="搜索历史">
+      <div id="threads"></div>
+      <div class="row" id="confirm" hidden><span>确认删除？无法撤销。</span><button id="no">取消</button><button id="yes">删除</button></div>
+      <label class="check"><input type="checkbox" id="remember">在本机保存最近 30 个对话及所发截图</label>
+    </section>
+    <dialog id="viewer"><canvas id="enlarged" aria-label="已发送的截图"></canvas><button id="dismiss">关闭预览</button></dialog>
+    <section id="editor" tabindex="-1" hidden>
+      <div id="stage"><div id="imageBox"><canvas id="full" aria-label="原始截图"></canvas><div id="selection" hidden></div></div></div>
+      <div id="hint">拖动框选截图　·　双击或 Enter 确认　·　Esc 取消</div>
+      <div class="row" id="tools">
+        <span id="dimensions"></span><button id="archive">历史</button>
+        <button id="cancel">取消</button><button id="restore">截全屏</button>
+        <button class="primary" id="apply" disabled>✓ 完成</button>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p id="notice" role="status"></p>
+    <div id="compose">
+      <textarea id="question" rows="2" maxlength="6000" placeholder="输入问题，Shift + Enter 换行" aria-label="输入问题" aria-keyshortcuts="Enter" autocomplete="off" spellcheck="false" readonly></textarea>
+      <div class="tools">
+        <button id="capture" title="添加截图"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m11-5v4a1 1 0 0 1-1 1h-4M8 12h8m-4-4v8"/></svg>截图</button>
+        <button id="reset">新对话</button>
+        <select id="models" aria-label="切换服务和模型"></select>
+        <button id="send" disabled>发送 ↑</button>
+      </div>
+    </div>
+    <button id="destination" title="打开设置">正在连接…</button>
+  </footer>
+</aside>

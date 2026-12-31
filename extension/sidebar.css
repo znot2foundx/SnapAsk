@@ -1,0 +1,58 @@
+* { box-sizing:border-box }
+aside {
+  display:flex; flex-direction:column; height:100%; width:100%; position:relative;
+  background:#fff; color:#183238; color-scheme:light; direction:ltr;
+  font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif; text-align:left;
+  --accent:#006e63; --line:#dbe4e5; --muted:#576e76;
+  container-type:inline-size;
+}
+button, textarea, select { font:inherit; color:inherit; margin:0; border:0; background:transparent }
+button { display:inline-flex; align-items:center; justify-content:center; padding:0 7px; gap:5px; border-radius:9px; white-space:nowrap; cursor:pointer }
+button:hover { background:#edf5f3 }
+button:disabled { opacity:.5; cursor:default }
+button:focus-visible,select:focus-visible,#resize:focus-visible { outline:2px solid #00927c; outline-offset:1px }
+button svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; width:18px; height:18px }
+header,#handle,.tools { display:flex; align-items:center }
+header { height:60px; flex:none; padding:0 12px 0 20px; gap:3px; border-bottom:1px solid #e5eeee }
+header button { color:#426066; height:32px }
+#handle { font-size:18px; font-weight:700; letter-spacing:-.5px; gap:9px; flex:1; height:100%; user-select:none }
+.floating #handle { cursor:move; touch-action:none }
+.mark { width:27px; height:27px; display:inline-grid; place-items:center; background:var(--accent); border-radius:9px 9px 9px 2px }
+.mark:before { content:""; width:11px; height:11px; border:2px dashed white; border-radius:4px; transform:rotate(45deg) }
+#history { background:#ecf6f3; color:var(--accent); font-size:13px; padding-inline:11px }
+#history:hover,#capture:hover { background:#d9efea }
+#dock[aria-pressed=true] { background:#e8f5f1; color:var(--accent) }
+footer { flex:none; padding:8px 16px 6px; border-top:1px solid #f0f4f3 }
+#notice { font-size:13px; color:#994519; margin:0 0 6px; overflow-wrap:anywhere; max-height:72px; overflow:auto }
+#notice:empty { display:none }
+#compose { padding:10px; border-radius:16px; border:1px solid #bdcdcf; background:#fff }
+#compose:focus-within { border-color:#149986; box-shadow:0 0 0 3px #008c7610 }
+textarea { display:block; resize:none; width:100%; padding:2px 3px; outline:0; min-height:45px; margin-bottom:10px; overscroll-behavior:contain }
+.tools { gap:5px; font-size:12px }
+.tools button { height:32px }
+#capture { background:#e8f5f1; color:var(--accent); font-size:13px }
+#capture svg { width:16px }
+#reset { color:var(--muted) }
+#send { background:var(--accent); color:white; font-weight:600; padding:0 13px; font-size:13px }
+#send:hover { background:#07574f }
+#models { min-width:0; flex:1; text-overflow:ellipsis; background:#f3f6f6; border-radius:8px; cursor:pointer; height:32px; padding-inline:6px }
+#destination { font-size:12px; color:var(--accent); padding:6px 3px 2px; width:100%; overflow:hidden; text-overflow:ellipsis; display:block }
+#resize { cursor:ew-resize; width:7px; position:absolute; inset:0 auto 0 0; touch-action:none; z-index:2 }
+#resize:after { content:""; position:absolute; top:calc(50% - 24px); left:2px; height:48px; width:3px; background:#cadbd9; border-radius:4px }
+#resize:hover:after { background:#159985 }
+.expanded header,.expanded footer,.expanded #resize,.floating #resize { display:none }
+@container (width < 370px) {
+  header { padding:0 6px 0 10px; gap:1px }
+  #handle { font-size:16px; gap:5px }
+  footer { padding-inline:9px }
+  #capture svg { display:none }
+  .tools { gap:3px; flex-wrap:wrap }
+  #models { min-width:60px }
+  #send { padding-inline:9px }
+}
+@media (max-height:420px) {
+  header { height:40px }
+  textarea { height:28px; min-height:0; margin-bottom:4px }
+  #compose { padding:5px }
+  footer { padding-block:4px }
+}

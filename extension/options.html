@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SnapAsk · 服务与模型</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="settings">
+  <main>
+    <header><span class="mark" aria-hidden="true"></span>SnapAsk</header>
+    <h1>服务与模型</h1>
+    <p>每个服务单独配置密钥。保存后，在浮窗里选择服务和模型。</p>
+    <div class="row providers"><select id="profiles" aria-label="已配置的服务"></select><button id="add">＋ 添加服务</button></div>
+    <form id="settings">
+      <div class="fields">
+        <label>服务名称<input id="name" required maxlength="40" placeholder="例如 我的服务"></label>
+        <label>接口类型<select id="protocol"><option value="chat">Chat Completions</option><option value="responses">Responses</option></select></label>
+      </div>
+      <label>API 基础地址<input id="base" type="url" required placeholder="https://api.openai.com/v1" spellcheck="false"></label>
+      <small id="endpoint"></small>
+      <label>视觉模型<input id="model" required maxlength="1500" spellcheck="false" placeholder="多个模型用逗号分隔"></label>
+      <small>用逗号分隔模型名，列表中的第一项为默认模型。</small>
+      <label>API Key<input id="key" type="password" autocomplete="off" placeholder="粘贴对应服务的密钥" spellcheck="false"></label>
+      <small>密钥保存在本机的 Chrome 扩展存储中，不同步、不额外加密。清除密钥、删除服务或卸载扩展时移除。</small>
+      <label class="check"><input type="checkbox" id="stream" checked>流式输出 <small>若服务不支持，可关闭</small></label>
+      <aside>请核对域名。每次发送时，密钥、本轮附件及最近 6 轮对话中的文字和图片都会发给选中的服务。</aside>
+      <div class="row"><button class="primary" type="submit">保存并使用</button>
+        <button id="clear" type="button">清除密钥</button><button id="remove" type="button">删除服务</button></div>
+      <p role="status" id="status"></p>
+    </form>
+    <footer>
+      <label class="check"><input type="checkbox" id="remember">在本机保留最近 30 个对话及所发截图</label>
+      <p>关闭后不再保存新问答。已有记录可以在浮窗的「历史」中删除。</p>
+      <p>框选截图快捷键　<kbd id="shortcut">Alt + 4</kbd>　<button id="configure" type="button">更改快捷键</button></p>
+    </footer>
+  </main>
+</body>
+</html>

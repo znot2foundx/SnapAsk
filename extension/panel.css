@@ -1,0 +1,95 @@
+[hidden],.expanded #scroll,.expanded #attachments { display:none !important }
+.panel button { display:inline-block; padding:8px 13px; background:#f0f5f5; font-weight:500 }
+.panel button:hover { background:#e1eeeb }
+.panel button.primary { background:var(--accent); color:white; font-weight:600 }
+.panel button.primary:hover { background:#07574f }
+.panel input { font:inherit; color:inherit }
+.panel .row { display:flex; align-items:center; gap:8px }
+.panel kbd { padding:3px 5px; border-radius:5px }
+.panel small { color:var(--muted); margin:6px 0; display:block }
+.panel .thread button { white-space:normal }
+.panel { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden }
+#scroll { flex:1; min-height:0; overflow:auto; padding:6px 18px; scrollbar-width:thin; overscroll-behavior:contain }
+#intro { margin:clamp(18px,16vh,160px) auto 20px; text-align:center; color:#1d393e }
+#intro .mark { width:44px; height:44px; border-radius:16px 16px 16px 4px }
+#intro .mark:before { width:19px; height:19px; border-width:3px }
+#intro h2 { margin:14px 0 4px; font-size:21px }
+#intro p { font-size:13px; color:var(--muted); margin:4px 0 20px }
+#intro .row { justify-content:center; margin-top:28px }
+#intro #startShot { background:var(--accent); color:white; padding:10px 16px; font-size:14px }
+#startShot kbd { color:white; background:#ffffff26; font:12px "Segoe UI",sans-serif }
+#attachments,.sent-images { display:flex; gap:7px; padding:5px 2px 9px; overflow-x:auto; scrollbar-width:thin }
+#attachments { flex:none; padding:8px 18px; border-top:1px solid var(--line); background:#f8fbfa }
+#attachments:empty { display:none }
+#attachments>div { position:relative; flex:none }
+#attachments button,.sent-images button { padding:0; display:block; overflow:hidden; border-radius:8px; cursor:zoom-in; color:inherit; line-height:0 }
+#attachments canvas,.sent-images canvas { width:86px; height:58px; display:block; object-fit:contain; background:white; border:1px solid #c0d2d2; border-radius:8px }
+#attachments button:last-child { position:absolute; right:0; top:0; border-radius:50%; width:19px; height:19px; background:#172f3ce6; color:white; font-size:17px; cursor:pointer }
+.sent-images { flex-wrap:wrap; justify-content:flex-end }
+.sent-images canvas { width:124px; height:86px }
+.sent-images:has(> :only-child) canvas { width:215px; max-width:57cqw; height:120px }
+#viewer { padding:0; border:0; background:transparent; outline:0; text-align:center; max-width:100vw; max-height:100vh }
+#viewer::backdrop { background:#10242ef7 }
+#viewer canvas { display:block; max-width:98vw; max-height:calc(100vh - 70px); margin:0 auto 10px }
+h2 { font-size:17px; margin:19px 0 12px }
+#intro .row { flex-wrap:wrap; gap:6px }
+#intro button { font-size:13px; color:var(--accent); border:1px solid #cbe6e1; background:#f2faf8; padding:6px 10px }
+#intro button:hover { background:#def4ec }
+#messages > div { overflow-wrap:anywhere; line-height:1.75; margin:14px 0 }
+#messages .user { white-space:pre-wrap }
+#messages .user { margin-left:auto; background:#e1f4ef; max-width:88%; width:fit-content; padding:8px 12px; border-radius:14px 14px 3px 14px }
+.waiting { color:var(--muted) }
+#editor { overflow:hidden; overscroll-behavior:contain; position:absolute; inset:0; z-index:3; background:#172930; outline:none; user-select:none }
+#stage { display:grid; place-items:center; width:100%; height:100% }
+#imageBox { position:relative; cursor:crosshair; touch-action:none }
+#full { display:block; width:100vw; height:100dvh }
+.recrop #full { width:auto; height:auto; max-width:100vw; max-height:100dvh }
+#selection { position:absolute; outline:2px solid #00b889; box-shadow:inset 0 0 0 1px #fff; cursor:move }
+#selection.dragging::before { content:attr(data-size); position:absolute; top:4px; left:4px; font-size:12px; background:#112937d9; color:white; padding:2px 7px; border-radius:5px; white-space:nowrap; pointer-events:none }
+#selection i { position:absolute; width:10px; height:10px; transform:translate(-50%,-50%); background:white; border:2px solid #009f7c; border-radius:50% }
+#tools,#hint { position:absolute; z-index:1; border-radius:12px; box-shadow:0 6px 20px #07152235 }
+#hint { top:22px; left:50%; transform:translateX(-50%); padding:9px 18px; background:#102637eb; color:white; pointer-events:none; white-space:nowrap }
+#tools { background:white; padding:6px; gap:5px; max-width:98vw; flex-wrap:wrap; font-size:13px }
+#tools button { padding:7px 12px }
+#dimensions:not(:empty) { padding:0 8px; font-variant-numeric:tabular-nums; color:var(--muted) }
+#dimensions:empty { display:none }
+label.check { display:flex; align-items:center; gap:7px; font-weight:400 }
+.check input { width:auto; margin:0; accent-color:var(--accent) }
+#eraseAll,#yes { margin-left:auto; color:#af4137; background:#fff1eb }
+
+.assistant p,.assistant pre,.assistant blockquote,.assistant ul,.assistant ol { margin:8px 0 }
+.assistant h1,.assistant h2,.assistant h3 { font-size:16px; margin:12px 0 6px }
+.assistant ul,.assistant ol { padding-left:22px }
+.assistant pre,.assistant code { background:#eff4f4; border-radius:5px; font:13px/1.6 Consolas,monospace; padding:2px 4px }
+.assistant pre { padding:12px; overflow:auto; border-radius:10px }
+.assistant pre code { padding:0 }
+.assistant blockquote { border-left:3px solid #79b9af; padding-left:12px; color:var(--muted) }
+.assistant a { color:var(--accent) }
+.tableWrap,.katex-display { overflow-x:auto; padding:4px 0 }
+.assistant table { border-collapse:collapse; font-size:13px; min-width:100% }
+.assistant th,.assistant td { padding:6px; border:1px solid var(--line); min-width:56px }
+.assistant th { background:#eff6f4 }
+.assistant .katex { font-size:1.1em }
+.assistant.streaming::after { content:""; display:block; width:8px; height:8px; border-radius:50%; background:var(--accent) }
+.assistant.partial::after { content:"回答未完成，未存入历史"; font-size:12px; color:var(--muted) }
+#library { position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; gap:14px; padding:16px; background:white }
+#search { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); outline-color:var(--accent) }
+#threads { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain }
+.thread { border-bottom:1px solid var(--line); padding:6px 0 }
+.thread button:first-child { flex:1; min-width:0; text-align:left; overflow-wrap:anywhere; background:white; padding:9px 6px }
+.thread button:first-child:hover { background:#eef7f5 }
+.thread button:last-child { color:#974437; font-size:12px }
+#library label { color:var(--muted); font-size:13px }
+#confirm { font-size:13px; background:#fff4ee; border-radius:10px; padding:8px }
+#confirm #no { margin-left:auto }
+#confirm #yes { margin:0; background:#a44036; color:white }
+#viewer canvas { object-fit:contain }
+#viewer { color:#183238 }
+#full { touch-action:none }
+#editor:focus-visible { outline:0 }
+@container (width < 370px) {
+  #intro .row { gap:4px }
+  #intro button { padding-inline:7px }
+  #tools button { padding-inline:6px }
+  #hint { max-width:96%; white-space:normal }
+}

@@ -1,0 +1,41 @@
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; color:#182d38; background:white;
+  font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;
+  --accent:#006e63; --line:#dbe4e5; --muted:#576e76;
+}
+button,input,textarea { font:inherit; color:inherit }
+button { cursor:pointer; border:none; border-radius:10px; padding:8px 13px; background:#f0f5f5; font-weight:500 }
+button:hover { background:#e1eeeb }
+button:disabled { cursor:default; opacity:.55 }
+button:focus-visible { outline:2px solid #00927c; outline-offset:1px }
+.primary { background:var(--accent); color:white; font-weight:600; padding-inline:18px }
+.primary:hover { background:#07574f }
+header,.row { display:flex; align-items:center; gap:8px }
+header { font-size:18px; font-weight:700; letter-spacing:-.5px }
+.mark { width:25px; height:25px; display:inline-grid; place-items:center; background:var(--accent); border-radius:8px 8px 8px 2px }
+.mark:before { content:""; width:11px; height:11px; border:2px dashed white; border-radius:4px; transform:rotate(45deg) }
+.settings { background:#f1f6f6; padding:5vh 14px }
+.settings main { margin:auto; max-width:540px; padding:32px; border:1px solid var(--line); border-radius:24px; background:white; box-shadow:0 12px 36px #1639430a }
+h1 { font-size:26px; margin:24px 0 4px }
+.settings p,small,footer { color:var(--muted); margin:6px 0; display:block }
+.settings label { display:block; margin-top:18px; font-weight:600 }
+.settings input { width:100%; border:1px solid #c7d5d5; border-radius:10px; padding:10px 12px; margin-top:5px; outline-color:var(--accent); font-weight:400 }
+.settings aside { background:#ecf7f3; padding:12px 14px; font-size:13px; border-radius:12px; margin:20px 0; color:#245f56 }
+#status { color:var(--accent); min-height:22px; margin:12px 0 }
+footer { border-top:1px solid var(--line); padding-top:16px; font-size:13px }
+kbd { background:#f1f5f4; padding:3px 5px; border-radius:5px }
+select { color:inherit; font:inherit; background:white; border:1px solid var(--line); padding:8px; border-radius:10px; cursor:pointer; min-width:0 }
+.settings main { max-width:610px; padding:26px 32px }
+.settings h1 { margin-top:14px }
+.settings label { margin-top:12px }
+.settings .fields { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.providers { margin-top:18px }
+.providers select { flex:1; font-weight:600; color:var(--accent) }
+.settings .fields select { width:100%; margin-top:5px; height:44px }
+.settings input:not([type=checkbox]) { font-size:14px; line-height:1.5; padding:9px 12px }
+.settings aside { margin:14px 0 }
+label.check,.settings label.check { display:flex; align-items:center; gap:7px; font-weight:400 }
+.settings .check input,.check input { width:auto; margin:0; accent-color:var(--accent) }
+#remove { margin-left:auto; color:#af4137; background:#fff1eb }
